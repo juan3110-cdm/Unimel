@@ -57,11 +57,7 @@ export default function Hero({ onAgenda, onConocenos }) {
 
       <div className="absolute bottom-10 inset-x-0 z-10">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <div className="text-white/75 text-[11px] md:text-[12px] uppercase tracking-[0.22em] flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span>Líderes desde 2011</span><span className="opacity-50">·</span>
-            <span>Tecnología Primelase</span><span className="opacity-50">·</span>
-            <span>Tratamientos Personalizados</span>
-          </div>
+          <div />
           <button onClick={onConocenos} className="hidden md:flex flex-col items-center text-white/80 hover:text-white scroll-arrow" aria-label="Desplázate hacia abajo">
             <span className="text-[10px] uppercase tracking-[0.24em] mb-2">Explora</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
