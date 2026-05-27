@@ -1,12 +1,23 @@
+import { useRef, useEffect } from 'react'
 import { WA_URL } from '../config'
 
 export default function Hero({ onAgenda, onConocenos }) {
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    v.muted = true
+    v.play().catch(() => {})
+  }, [])
+
   return (
-    <section id="inicio" className="relative h-[100vh] min-h-[640px] w-full overflow-hidden text-white">
+    <section id="inicio" className="relative h-[100dvh] min-h-[640px] w-full overflow-hidden text-white">
       <video
-        className="absolute inset-0 w-full h-full object-cover z-0"
-        style={{ objectPosition: 'left top', transform: 'scale(1.06)', transformOrigin: 'top left' }}
-        autoPlay muted loop playsInline aria-hidden="true"
+        ref={videoRef}
+        className="absolute inset-0 w-full h-full object-cover object-top md:object-left-top z-0"
+        style={{ transform: 'scale(1.06)', transformOrigin: 'center top' }}
+        autoPlay muted loop playsInline preload="auto" aria-hidden="true"
       >
         <source src="/assets/hero.mp4" type="video/mp4" />
       </video>
