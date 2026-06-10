@@ -10,6 +10,7 @@ import Testimonials from './sections/Testimonials'
 import Team from './sections/Team'
 import Booking from './sections/Booking'
 import Contact from './sections/Contact'
+import { WhatsAppIcon } from './components/Icons'
 import { WA_URL } from './config'
 
 const ROWS = [
@@ -45,18 +46,21 @@ export default function App() {
 
       <main className="relative bg-white">
         {/* Intro */}
-        <div className="max-w-[1280px] mx-auto px-6 md:px-10 pt-20 md:pt-28 pb-10 md:pb-14">
-          <div className="grid md:grid-cols-12 gap-10 items-end">
+        <div className="max-w-[1280px] mx-auto px-6 md:px-10 pt-20 md:pt-28 pb-12 md:pb-16">
+          <div className="grid md:grid-cols-12 gap-8 md:gap-10 items-end">
             <div className="md:col-span-7">
-              <div className="eyebrow text-teal mb-5">Explora UNIMEL CARE</div>
-              <h2 className="font-serif text-[40px] md:text-[56px] leading-[1.05] tracking-[-0.01em] text-ink">
+              <div className="eyebrow text-teal mb-5 flex items-center gap-3">
+                <span className="w-6 h-px bg-teal/50" />
+                Explora UNIMEL CARE
+              </div>
+              <h2 className="font-serif text-[34px] md:text-[48px] leading-[1.08] tracking-[-0.02em] text-ink font-extrabold">
                 Un cuidado integral,
-                <span className="block italic text-teal">diseñado para ti.</span>
+                <span className="block text-teal font-bold">diseñado para ti.</span>
               </h2>
             </div>
-            <div className="md:col-span-5 text-muted text-[15px] md:text-[16px] leading-relaxed">
+            <div className="md:col-span-5 text-muted text-[15px] md:text-[16px] leading-[1.8]">
               Recorre cada capítulo de nuestra clínica — desde nuestra filosofía hasta tu cita.
-              Abre las secciones que te interesen; puedes mantener varias abiertas al mismo tiempo.
+              Abre las secciones que te interesen.
             </div>
           </div>
         </div>
@@ -79,24 +83,33 @@ export default function App() {
         </section>
 
         {/* CTA strip */}
-        <section className="bg-surface border-t border-line/80">
-          <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-20 md:py-28 text-center">
-            <div className="eyebrow text-teal mb-6">Comienza tu cuidado</div>
-            <h3 className="font-serif text-[36px] md:text-[56px] leading-[1.05] text-ink max-w-[820px] mx-auto tracking-[-0.01em]">
+        <section className="relative overflow-hidden border-t border-line/80" style={{
+          background: 'linear-gradient(135deg, #f8fafb 0%, #f0fafa 50%, #f8fafb 100%)'
+        }}>
+          <div className="absolute inset-0 pointer-events-none" style={{
+            backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(13,110,110,0.07) 0%, transparent 60%), radial-gradient(circle at 80% 20%, rgba(42,183,202,0.06) 0%, transparent 50%)'
+          }} aria-hidden="true" />
+          <div className="relative max-w-[1280px] mx-auto px-6 md:px-10 py-20 md:py-28 text-center">
+            <div className="eyebrow text-teal mb-6 flex items-center justify-center gap-3">
+              <span className="w-5 h-px bg-teal/40" />
+              Comienza tu cuidado
+              <span className="w-5 h-px bg-teal/40" />
+            </div>
+            <h3 className="font-serif text-[30px] md:text-[48px] leading-[1.1] text-ink max-w-[800px] mx-auto tracking-[-0.02em] font-extrabold">
               Tu primera consulta es
-              <span className="italic text-teal"> el primer paso.</span>
+              <span className="text-teal font-bold"> el primer paso.</span>
             </h3>
-            <p className="mt-6 text-muted text-[15px] md:text-[16px] leading-relaxed max-w-[560px] mx-auto">
+            <p className="mt-6 text-muted text-[15px] md:text-[16px] leading-[1.8] max-w-[520px] mx-auto">
               Reserva un espacio con nuestro equipo y diseñemos juntos un plan personalizado para tu piel, tu salud y tu bienestar.
             </p>
-            <div className="mt-9 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+            <div className="mt-10 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
               <button onClick={() => openAndScroll('agenda')}
-                className="btn-primary uppercase tracking-[0.18em] text-[12px] font-medium px-7 py-4">
+                className="btn-primary uppercase tracking-[0.18em] text-[12px] font-medium px-8 py-4">
                 Agenda tu Cita
               </button>
               <a href={WA_URL} target="_blank" rel="noopener noreferrer"
-                 className="btn-outline-teal uppercase tracking-[0.18em] text-[12px] font-medium px-7 py-4 inline-flex items-center justify-center gap-3">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.7 11.7 0 0 0 3.2 19.1L2 22.5l3.5-1.1A11.7 11.7 0 1 0 20.5 3.5Zm-8.4 18a9.6 9.6 0 0 1-4.9-1.3l-.3-.2-2.1.6.6-2-.2-.3a9.6 9.6 0 1 1 6.9 3.2Zm5.5-7.2c-.3-.1-1.8-.9-2-1s-.5-.2-.7.1-.8 1-.9 1.2-.3.2-.5.1a7.8 7.8 0 0 1-2.3-1.4 8.7 8.7 0 0 1-1.6-2c-.2-.3 0-.4.1-.6l.4-.5a2 2 0 0 0 .3-.5.5.5 0 0 0 0-.5c0-.1-.7-1.7-.9-2.3s-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.6c0 1.5 1.1 3 1.3 3.2s2.2 3.4 5.4 4.8a17.7 17.7 0 0 0 1.8.7 4.3 4.3 0 0 0 2 .1 3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3Z"/></svg>
+                 className="btn-outline-teal uppercase tracking-[0.18em] text-[12px] font-medium px-8 py-4 inline-flex items-center justify-center gap-2.5">
+                <WhatsAppIcon size={16} />
                 Escríbenos por WhatsApp
               </a>
             </div>

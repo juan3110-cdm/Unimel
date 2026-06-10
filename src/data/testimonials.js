@@ -4,17 +4,20 @@ export const TESTIMONIALS = [
     name: 'Gina V.',
     detail: 'Depilación Láser',
     initials: 'GV',
+    stars: 5,
   },
   {
     quote: 'Un lugar que inspira tranquilidad. La atención 10/10, el diagnóstico fue muy acertado.',
     name: 'Morella P.',
     detail: 'Consulta Dermatológica',
     initials: 'MP',
+    stars: 5,
   },
   {
     quote: 'Excelente ubicación y un equipo de profesionales de primera. Cada visita es una experiencia muy agradable.',
     name: 'Andrea F.',
     detail: 'Medicina Estética',
     initials: 'AF',
+    stars: 5,
   },
 ]

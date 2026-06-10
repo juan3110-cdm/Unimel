@@ -1,29 +1,54 @@
 import { TESTIMONIALS } from '../data/testimonials'
 
+const STAR_PATH = "M10.525.464a.5.5 0 0 1 .95 0l2.107 6.482a.5.5 0 0 0 .475.346h6.817a.5.5 0 0 1 .294.904l-5.515 4.007a.5.5 0 0 0-.181.559l2.106 6.483a.5.5 0 0 1-.77.559l-5.514-4.007a.5.5 0 0 0-.588 0l-5.514 4.007a.5.5 0 0 1-.77-.56l2.106-6.482a.5.5 0 0 0-.181-.56L.832 8.197a.5.5 0 0 1 .294-.904h6.817a.5.5 0 0 0 .475-.346z"
+
+function Stars({ count = 5 }) {
+  return (
+    <div className="flex items-center gap-0.5">
+      {Array.from({ length: count }).map((_, i) => (
+        <svg key={i} width="13" height="13" viewBox="0 0 22 20" fill="none" aria-hidden="true">
+          <path d={STAR_PATH} fill="#0D6E6E" />
+        </svg>
+      ))}
+    </div>
+  )
+}
+
 export default function Testimonials() {
   return (
     <div className="max-w-[1180px]">
-      <div className="eyebrow text-teal mb-4">Testimonios</div>
-      <h4 className="font-serif text-[28px] md:text-[36px] leading-tight text-ink mb-12 max-w-[640px]">
+      <div className="eyebrow text-teal mb-4 flex items-center gap-3">
+        <span className="w-5 h-px bg-teal/40" />
+        Testimonios
+      </div>
+      <h4 className="font-serif text-[26px] md:text-[32px] font-extrabold leading-tight text-ink mb-12 max-w-[600px] tracking-[-0.02em]">
         Lo que dicen quienes nos han
-        <span className="italic text-teal"> confiado su cuidado.</span>
+        <span className="text-teal font-bold"> confiado su cuidado.</span>
       </h4>
 
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-3 gap-5">
         {TESTIMONIALS.map((t, i) => (
           <article
             key={i}
-            className="relative rounded-2xl border border-line bg-white p-8 hover:shadow-[0_30px_60px_-30px_rgba(13,110,110,0.25)] transition-shadow duration-500"
+            className="relative rounded-2xl border border-line bg-white p-8 flex flex-col transition-all duration-400 hover:-translate-y-1 hover:border-teal/25 hover:shadow-[0_24px_56px_-24px_rgba(13,110,110,0.28)]"
           >
-            <span className="absolute -top-2 left-7 font-serif italic font-medium text-teal/30 text-[80px] leading-none select-none">"</span>
-            <p className="font-serif text-[20px] md:text-[22px] italic leading-[1.4] text-ink mt-4">{t.quote}</p>
-            <div className="mt-7 pt-6 border-t border-line/80 flex items-center gap-4">
-              <span className="doctor-avatar w-11 h-11 rounded-full flex items-center justify-center text-white text-[13px] font-medium tracking-wide shrink-0">
+            {/* Stars */}
+            <Stars count={t.stars ?? 5} />
+
+            {/* Decorative quote */}
+            <span className="absolute top-5 right-7 font-serif italic font-medium text-teal/10 text-[100px] leading-none select-none pointer-events-none">"</span>
+
+            {/* Quote */}
+            <p className="font-serif text-[17px] md:text-[19px] font-semibold leading-[1.55] text-ink mt-5 flex-1">{t.quote}</p>
+
+            {/* Author */}
+            <div className="mt-7 pt-5 border-t border-line/70 flex items-center gap-3.5">
+              <span className="doctor-avatar w-10 h-10 rounded-full flex items-center justify-center text-white text-[12px] font-semibold tracking-wide shrink-0">
                 {t.initials}
               </span>
               <div>
-                <div className="text-[14px] font-medium text-ink">{t.name}</div>
-                <div className="eyebrow text-muted mt-1">{t.detail}</div>
+                <div className="text-[13.5px] font-semibold text-ink leading-tight">{t.name}</div>
+                <div className="eyebrow text-muted/80 mt-1 text-[10px]">{t.detail}</div>
               </div>
             </div>
           </article>

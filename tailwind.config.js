@@ -18,7 +18,7 @@ export default {
         leaf: { DEFAULT: '#4CAF88' },
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'serif'],
+        serif: ['"Raleway"', 'system-ui', 'sans-serif'],
         sans: ['"Inter"', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {

@@ -37,9 +37,9 @@ export default function Hero({ onAgenda, onConocenos }) {
             <span className="block w-8 h-px bg-white/60" />
             Medicina Estética · Caracas, Venezuela
           </div>
-          <h1 className="font-serif text-white mt-7 leading-[1.04] tracking-[-0.01em] text-[52px] md:text-[72px] lg:text-[80px] font-light">
+          <h1 className="font-serif text-white mt-7 leading-[1.08] tracking-[-0.02em] text-[46px] md:text-[64px] lg:text-[72px] font-extrabold">
             Expertos en estética médica,
-            <span className="block italic font-normal text-white/95"> centrados en ti.</span>
+            <span className="block font-bold text-white/90"> centrados en ti.</span>
           </h1>
           <p className="mt-7 text-[16px] md:text-[18px] leading-relaxed text-white/85 max-w-[560px]">
             Desde 2011, transformando vidas con ciencia, tecnología y un cuidado profundamente humano.
