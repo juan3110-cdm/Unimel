@@ -1,21 +1,13 @@
-// ─── Datos del cliente — edita solo este archivo ───────────────────────────
-export const CLINIC = {
-  name: 'UNIMEL CARE',
-  tagline: 'La piel es el reflejo de tus emociones.',
+export const COMPANY = {
+  name: 'Confia',
+  fullName: 'Confia - Asesores de Seguros',
+  tagline: 'Tu tranquilidad, nuestra misión.',
   phone: {
-    display: '0412-283-2764',       // formato nacional — se muestra en el sitio
-    waNumber: '584122832764',       // formato internacional — para wa.me
+    display: '+58 414-365-0645',
+    waNumber: '584143650645',
   },
-  waMessage: 'Hola, me gustaría agendar una consulta.',
-  instagram: '@unimelcare',
-  instagramUrl: 'https://instagram.com/unimelcare',
-  address: 'Terras Plaza, Avenida América, Caracas, Miranda, Venezuela',
-  addressShort: 'Terras Plaza, Avenida América — Caracas',
-  hours: {
-    weekdays: 'Lunes a Viernes · 8:00am – 6:00pm',
-    saturday: 'Sábados · 9:00am – 2:00pm',
-  },
-  founded: 2011,
+  waMessage: 'Hola, me gustaría cotizar un seguro con Confia',
+  address: 'Caracas, Venezuela',
 }
 
-export const WA_URL = `https://wa.me/${CLINIC.phone.waNumber}?text=${encodeURIComponent(CLINIC.waMessage)}`
+export const WA_URL = `https://wa.me/${COMPANY.phone.waNumber}?text=${encodeURIComponent(COMPANY.waMessage)}`

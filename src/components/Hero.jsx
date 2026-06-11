@@ -1,69 +1,143 @@
-import { useRef, useEffect } from 'react'
+import { Shield, Globe, Users, ChevronDown } from 'lucide-react'
 import { WA_URL } from '../config'
 
-export default function Hero({ onAgenda, onConocenos }) {
-  const videoRef = useRef(null)
+const WaIcon = () => (
+  <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+)
 
-  useEffect(() => {
-    const v = videoRef.current
-    if (!v) return
-    v.muted = true
-    v.play().catch(() => {})
-  }, [])
+const BADGES = [
+  { Icon: Shield, text: '10+ Años de experiencia' },
+  { Icon: Globe,  text: 'Cobertura Nacional e Internacional' },
+  { Icon: Users,  text: 'Personas y Empresas' },
+]
 
+export default function Hero() {
   return (
-    <section id="inicio" className="relative h-[100dvh] min-h-[640px] w-full overflow-hidden text-white">
-      <video
-        ref={videoRef}
-        className="absolute inset-0 w-full h-full object-cover object-top md:object-left-top z-0"
-        style={{ transform: 'scale(1.06)', transformOrigin: 'center top' }}
-        autoPlay muted loop playsInline preload="auto" aria-hidden="true"
-      >
-        <source src="/assets/hero.mp4" type="video/mp4" />
-      </video>
-
-      <div className="absolute inset-0 video-placeholder -z-10" aria-hidden="true" />
-      <div className="absolute inset-0 hero-grad z-[1]" aria-hidden="true" />
-      <div className="absolute inset-x-0 bottom-0 h-44 scrim-bottom z-[1]" aria-hidden="true" />
+    <section
+      id="inicio"
+      className="relative min-h-[100dvh] flex flex-col justify-center overflow-hidden"
+      style={{ background: 'linear-gradient(150deg, #091629 0%, #1B2B5E 55%, #152248 100%)' }}
+    >
+      {/* Dot-grid pattern */}
       <div
-        className="absolute bottom-0 right-0 z-[2] pointer-events-none"
-        style={{ width: 320, height: 220, background: 'radial-gradient(120% 100% at 100% 100%, rgba(8,30,36,0.95) 0%, rgba(8,30,36,0.75) 30%, rgba(13,110,110,0.45) 55%, rgba(13,110,110,0) 80%)' }}
+        className="absolute inset-0"
+        style={{
+          backgroundImage: 'radial-gradient(circle, rgba(74,159,213,0.18) 1px, transparent 1px)',
+          backgroundSize: '36px 36px',
+        }}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 h-full max-w-[1280px] mx-auto px-6 md:px-10 flex items-center">
-        <div className="max-w-[620px]">
-          <div className="eyebrow text-white/85 flex items-center gap-3">
-            <span className="block w-8 h-px bg-white/60" />
-            Medicina Estética · Caracas, Venezuela
+      {/* Sky-blue radial glow — top right */}
+      <div
+        className="absolute pointer-events-none"
+        style={{
+          top: '-8%', right: '-6%',
+          width: '620px', height: '620px',
+          background: 'radial-gradient(circle, rgba(74,159,213,0.22) 0%, transparent 68%)',
+          borderRadius: '50%',
+        }}
+        aria-hidden="true"
+      />
+      {/* Secondary glow — bottom left */}
+      <div
+        className="absolute pointer-events-none"
+        style={{
+          bottom: '-6%', left: '-8%',
+          width: '440px', height: '440px',
+          background: 'radial-gradient(circle, rgba(109,200,232,0.10) 0%, transparent 70%)',
+          borderRadius: '50%',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Content */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-24">
+        <div className="max-w-[700px]">
+
+          {/* Eyebrow pill */}
+          <div className="inline-flex items-center gap-2.5 bg-white/8 border border-white/15 rounded-full px-4 py-1.5 mb-8 backdrop-blur-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-light animate-pulse flex-shrink-0" />
+            <span className="text-sky-light text-[11px] font-semibold tracking-[0.18em] uppercase">
+              Asesores de Seguros · Caracas, Venezuela
+            </span>
           </div>
-          <h1 className="font-serif text-white mt-7 leading-[1.08] tracking-[-0.02em] text-[46px] md:text-[64px] lg:text-[72px] font-extrabold">
-            Expertos en estética médica,
-            <span className="block font-bold text-white/90"> centrados en ti.</span>
+
+          {/* Main headline */}
+          <h1 className="font-display font-extrabold text-white leading-[1.06] tracking-tight text-[44px] sm:text-[58px] md:text-[68px] lg:text-[76px] mb-6">
+            Tu tranquilidad,
+            <span
+              className="block mt-1"
+              style={{
+                background: 'linear-gradient(90deg, #6DC8E8 0%, #4A9FD5 60%, #6DC8E8 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              nuestra misión
+            </span>
           </h1>
-          <p className="mt-7 text-[16px] md:text-[18px] leading-relaxed text-white/85 max-w-[560px]">
-            Desde 2011, transformando vidas con ciencia, tecnología y un cuidado profundamente humano.
+
+          {/* Subheadline */}
+          <p className="text-white/68 text-[16px] sm:text-[18px] leading-relaxed max-w-[580px] mb-10">
+            Más de 10 años protegiendo familias y empresas en Venezuela y el mundo
           </p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
-            <button onClick={onAgenda} className="btn-primary uppercase tracking-[0.18em] text-[12px] font-medium px-7 py-4">
-              Agenda tu Cita
-            </button>
-            <button onClick={onConocenos} className="btn-outline-white uppercase tracking-[0.18em] text-[12px] font-medium px-7 py-4">
-              Conócenos
-            </button>
+
+          {/* CTA buttons */}
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-14">
+            <a
+              href={WA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 bg-sky text-white font-semibold text-[14px] sm:text-[15px] px-7 py-3.5 rounded-full hover:bg-sky-light active:scale-[0.97] transition-all duration-200 shadow-lg"
+              style={{ boxShadow: '0 8px 28px rgba(74,159,213,0.35)' }}
+            >
+              <WaIcon />
+              Cotiza tu Seguro
+            </a>
+            <a
+              href="#servicios"
+              className="inline-flex items-center justify-center border border-white/35 text-white font-semibold text-[14px] sm:text-[15px] px-7 py-3.5 rounded-full hover:bg-white/10 hover:border-white/55 active:scale-[0.97] transition-all duration-200"
+            >
+              Conoce nuestros servicios
+            </a>
+          </div>
+
+          {/* Trust badges */}
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-6">
+            {BADGES.map(({ Icon, text }) => (
+              <div key={text} className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-full bg-white/10 border border-white/20 flex items-center justify-center flex-shrink-0">
+                  <Icon size={13} className="text-sky-light" />
+                </div>
+                <span className="text-white/70 text-[13px] sm:text-[13.5px] font-medium">{text}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
-      <div className="absolute bottom-10 inset-x-0 z-10">
-        <div className="max-w-[1280px] mx-auto px-6 md:px-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <div />
-          <button onClick={onConocenos} className="hidden md:flex flex-col items-center text-white/80 hover:text-white scroll-arrow" aria-label="Desplázate hacia abajo">
-            <span className="text-[10px] uppercase tracking-[0.24em] mb-2">Explora</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
-          </button>
-        </div>
+      {/* Scroll hint */}
+      <div className="absolute bottom-8 inset-x-0 z-10 flex justify-center">
+        <a
+          href="#servicios"
+          className="flex flex-col items-center text-white/45 hover:text-white/75 transition-colors scroll-arrow"
+          aria-label="Ir a servicios"
+        >
+          <span className="text-[10px] uppercase tracking-[0.24em] mb-2">Explora</span>
+          <ChevronDown size={18} />
+        </a>
       </div>
+
+      {/* Bottom gradient fade */}
+      <div
+        className="absolute bottom-0 inset-x-0 h-28 pointer-events-none"
+        style={{ background: 'linear-gradient(to top, rgba(21,34,72,0.55), transparent)' }}
+        aria-hidden="true"
+      />
     </section>
   )
 }
