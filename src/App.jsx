@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import AccordionRow from './components/AccordionRow'
@@ -23,25 +22,18 @@ const ROWS = [
 ]
 
 export default function App() {
-  const [openRows, setOpenRows] = useState({ nosotros: true })
-
-  const toggle = key => setOpenRows(s => ({ ...s, [key]: !s[key] }))
-
-  const openAndScroll = key => {
-    setOpenRows(s => ({ ...s, [key]: true }))
-    setTimeout(() => {
-      const el = document.getElementById(key)
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 60)
+  const scrollTo = key => {
+    const el = document.getElementById(key)
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
     <div className="min-h-screen">
-      <Navbar onOpenAgenda={() => openAndScroll('agenda')} />
+      <Navbar onOpenAgenda={() => scrollTo('agenda')} />
 
       <Hero
-        onAgenda={() => openAndScroll('agenda')}
-        onConocenos={() => openAndScroll('nosotros')}
+        onAgenda={() => scrollTo('agenda')}
+        onConocenos={() => scrollTo('nosotros')}
       />
 
       <main className="relative bg-white">
@@ -60,7 +52,6 @@ export default function App() {
             </div>
             <div className="md:col-span-5 text-muted text-[15px] md:text-[16px] leading-[1.8]">
               Recorre cada capítulo de nuestra clínica — desde nuestra filosofía hasta tu cita.
-              Abre las secciones que te interesen.
             </div>
           </div>
         </div>
@@ -74,8 +65,6 @@ export default function App() {
               number={r.number}
               label={r.label}
               preview={r.preview}
-              open={!!openRows[r.key]}
-              onToggle={() => toggle(r.key)}
             >
               {r.content}
             </AccordionRow>
@@ -103,7 +92,7 @@ export default function App() {
               Reserva un espacio con nuestro equipo y diseñemos juntos un plan personalizado para tu piel, tu salud y tu bienestar.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-              <button onClick={() => openAndScroll('agenda')}
+              <button onClick={() => scrollTo('agenda')}
                 className="btn-primary uppercase tracking-[0.18em] text-[12px] font-medium px-8 py-4">
                 Agenda tu Cita
               </button>
